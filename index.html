@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - Trà Tắc 92_ThanhNguyen</title>
+    <!-- Import Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================
+           1. DIGITAL STYLES (Giao diện Màn hình)
+           ========================================= */
+        :root {
+            --primary-yellow: #FFD54F; /* Vàng tươi */
+            --dark-yellow: #F57F17;    /* Vàng đậm */
+            --col-white-bg: #FFFFFF;
+            --col-dark-bg1: #1a1a1a;
+            --col-dark-bg2: #111111;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #2c2c2c;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Container chính của Menu */
+        .menu-board {
+            display: flex;
+            width: 1122px; 
+            height: 793px;
+            background-color: var(--col-dark-bg2);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        /* Định dạng chung cho các cột */
+        .col {
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .col-left {
+            flex: 1;
+            background-color: var(--col-white-bg);
+            color: #111;
+        }
+
+        .col-mid {
+            flex: 1;
+            background-color: var(--col-dark-bg1);
+            color: #fff; 
+            border-right: 1px dashed #333; 
+        }
+
+        .col-right {
+            flex: 1.2;
+            background-color: var(--col-dark-bg2);
+            color: #fff;
+        }
+
+        /* Tiêu đề danh mục */
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            border-bottom: 2px solid;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .col-left .section-title {
+            color: #000;
+            border-color: #000;
+        }
+
+        .col-mid .section-title, .col-right .section-title {
+            color: var(--primary-yellow);
+            border-color: var(--primary-yellow);
+        }
+
+        /* Danh sách món */
+        .menu-list {
+            list-style: none;
+        }
+
+        .item-row {
+            display: flex;
+            align-items: baseline;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .item-name {
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* Đường chấm bi nối giữa tên và giá */
+        .item-dots {
+            flex-grow: 1;
+            border-bottom: 2px dotted;
+            margin: 0 10px;
+            position: relative;
+            top: -4px;
+        }
+
+        .col-left .item-dots { border-color: #ccc; }
+        .col-mid .item-dots, .col-right .item-dots { border-color: #555; }
+
+        .item-price {
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .col-left .item-price { color: #000; }
+        .col-mid .item-price, .col-right .item-price { color: #fff; }
+
+        /* =========================================
+           HÌNH ẢNH NGHỆ THUẬT (GEOMETRIC SHAPES)
+           ========================================= */
+        .art-img-container {
+            margin-top: auto; /* Đẩy xuống đáy cột */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding-top: 20px;
+        }
+
+        .art-img-container img {
+            object-fit: cover;
+            border: 3px solid #fff;
+            transition: transform 0.3s ease;
+        }
+
+        /* Cột 1: Hình viên thuốc thon dài (Pill Shape) */
+        .col-left .art-img-container img {
+            width: 190px; 
+            height: 280px; 
+            border-radius: 150px;
+            box-shadow: -12px 12px 0px 0px var(--primary-yellow);
+            border-color: #111;
+        }
+
+        /* Cột 2: Hình tròn hoàn hảo (Circle Shape) */
+        .col-mid .art-img-container img {
+            width: 240px; 
+            height: 240px; 
+            border-radius: 50%;
+            box-shadow: 0px 12px 0px 0px var(--primary-yellow); 
+            border-color: #fff;
+        }
+
+        /* Cột 3: Hình vòm cung (Arch Shape) */
+        .col-right .art-img-container img {
+            width: 260px;
+            height: 180px;
+            border-radius: 130px 130px 10px 10px;
+            box-shadow: 12px 12px 0px 0px var(--primary-yellow);
+            border-color: #fff;
+        }
+
+        /* =========================================
+           PHẦN THƯƠNG HIỆU & LIÊN HỆ
+           ========================================= */
+        .brand-header {
+            text-align: right;
+            margin-bottom: 30px;
+        }
+
+        .brand-header h1 {
+            font-family: 'Arial Black', sans-serif;
+            font-size: 5rem;
+            text-transform: uppercase;
+            line-height: 0.9;
+            color: #fff;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .brand-header h2 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 2.2rem;
+            color: var(--primary-yellow);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* Thông tin liên hệ ĐÃ CẬP NHẬT */
+        .contact-info {
+            display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+            margin-top: 15px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #eee;
+        }
+
+        .contact-info span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .contact-info svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--primary-yellow);
+        }
+
+        /* Section Mix Vị đặc biệt */
+        .mix-section {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-yellow);
+            margin-top: 10px;
+        }
+
+        .mix-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.3rem;
+            color: var(--primary-yellow);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .mix-price {
+            background: var(--primary-yellow);
+            color: #000;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+        }
+
+        .mix-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .mix-tag {
+            background: #2a2a2a;
+            color: #e0e0e0;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid #444;
+            box-shadow: none;
+        }
+
+        /* =========================================
+           2. PRINT STYLES (Giao diện In ấn)
+           ========================================= */
+        @media print {
+            @page {
+                size: A4 landscape; 
+                margin: 0; 
+            }
+
+            body {
+                background-color: white;
+                padding: 0;
+                margin: 0;
+                display: block;
+            }
+
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .menu-board {
+                width: 100vw;
+                height: 100vh;
+                border-radius: 0;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="menu-board">
+        
+        <!-- CỘT 1: NỀN TRẮNG -->
+        <div class="col col-left">
+            <h2 class="section-title">Trà & Giải Khát</h2>
+            <ul class="menu-list">
+                <li class="item-row"><span class="item-name">Trà Tắc</span><span class="item-dots"></span><span class="item-price">5 - 10k</span></li>
+                <li class="item-row"><span class="item-name">Trà Chanh</span><span class="item-dots"></span><span class="item-price">5 - 10k</span></li>
+                <li class="item-row"><span class="item-name">Trà Đào</span><span class="item-dots"></span><span class="item-price">12k</span></li>
+                <li class="item-row"><span class="item-name">Trà Dâu</span><span class="item-dots"></span><span class="item-price">12k</span></li>
+                <li class="item-row"><span class="item-name">Rau Má</span><span class="item-dots"></span><span class="item-price">5 - 10k</span></li>
+                <li class="item-row"><span class="item-name">Nước Dừa</span><span class="item-dots"></span><span class="item-price">15k</span></li>
+                <li class="item-row"><span class="item-name">Nước Ngọt </span><span class="item-dots"></span><span class="item-price">10k</span></li>
+                 <li class="item-row"><span class="item-name">Nước Suối</span><span class="item-dots"></span><span class="item-price">5k</span></li>
+            </ul>
+            
+            <!-- Hình ảnh nghệ thuật 1: Viên thuốc -->
+            <div class="art-img-container">
+                <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=500&q=80" alt="Trà Tắc">
+            </div>
+        </div>
+
+        <!-- CỘT 2: NỀN TỐI (XÁM ĐEN) -->
+        <div class="col col-mid">
+            <h2 class="section-title">Nước Ép Nguyên Chất</h2>
+            <ul class="menu-list">
+                <li class="item-row"><span class="item-name">Cam Vắt</span><span class="item-dots"></span><span class="item-price">10 - 15k</span></li>
+                <li class="item-row"><span class="item-name">Cam - Nha Đam</span><span class="item-dots"></span><span class="item-price">15k</span></li>
+                <li class="item-row"><span class="item-name">Ép Cà Chua</span><span class="item-dots"></span><span class="item-price">15k</span></li>
+                <li class="item-row"><span class="item-name">Ép Táo</span><span class="item-dots"></span><span class="item-price">15k</span></li>
+                <li class="item-row"><span class="item-name">Ép Cà Rốt</span><span class="item-dots"></span><span class="item-price">15k</span></li>
+                <li class="item-row"><span class="item-name">Ép Khóm (Dứa)</span><span class="item-dots"></span><span class="item-price">15k</span></li>
+            </ul>
+            
+            <!-- Hình ảnh nghệ thuật 2: Hình tròn -->
+            <div class="art-img-container">
+                <img src="https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?auto=format&fit=crop&w=500&q=80" alt="Nước Ép Dứa">
+            </div>
+        </div>
+
+        <!-- CỘT 3: NỀN TỐI (ĐEN TUYỀN) - BRANDING & LIÊN HỆ -->
+        <div class="col col-right">
+            <div class="brand-header">
+                <h1>MENU</h1>
+                <h2>TRÀ TẮC 92</h2>
+                <div class="contact-info">
+                    <!-- Icon Điện thoại CẬP NHẬT -->
+                    <span>
+                        <svg viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.03 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
+                        0965.170.792
+                    </span>
+                    <!-- Icon Facebook CẬP NHẬT -->
+                    <span>
+                        <svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+                        Thanh Nguyên
+                    </span>
+                </div>
+            </div>
+
+            <!-- Khối Menu Đặc Biệt (Mix Vị) -->
+            <div class="mix-section">
+                <div class="mix-title">
+                    <span>NƯỚC ÉP MIX VỊ</span>
+                    <span class="mix-price">20k</span>
+                </div>
+                <div class="mix-tags">
+                    <span class="mix-tag">Táo - Khóm</span>
+                    <span class="mix-tag">Củ dền - Táo - Cà rốt</span>
+                    <span class="mix-tag">Củ dền - Táo</span>
+                    <span class="mix-tag">Cam - Cà rốt</span>
+                    <span class="mix-tag">Cam - Khóm</span>
+                    <span class="mix-tag">Củ dền - Cam</span>
+                    <span class="mix-tag">Táo - Cà rốt</span>
+                    <span class="mix-tag">Táo - Cà chua</span>
+                    <span class="mix-tag">Mix theo yêu cầu</span>
+                </div>
+            </div>
+            
+            <!-- Hình ảnh nghệ thuật 3: Vòm cung -->
+            <div class="art-img-container">
+                <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=500&q=80" alt="Nước Ép Táo Cà Rốt Mix">
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
